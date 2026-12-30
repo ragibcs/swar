@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Swar
+Name[bn]=স্বর
+Comment=Offline Bangla and English voice typing for Hyprland
+Comment[bn]=হাইপারল্যান্ডের জন্য অফলাইন বাংলা ও ইংরেজি ভয়েস টাইপিং
+Exec=swar-ui --settings
+Icon=swar
+Terminal=false
+Categories=Utility;Audio;Accessibility;
+Keywords=voice;dictation;bangla;bengali;asr;tinyasr;hyprland;

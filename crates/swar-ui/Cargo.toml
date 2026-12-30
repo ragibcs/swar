@@ -1,0 +1,19 @@
+[package]
+name = "swar-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "swar-ui"
+path = "src/main.rs"
+
+[dependencies]
+swar-core.workspace = true
+swar-platform.workspace = true
+clap.workspace = true
+gtk4.workspace = true
+gtk4-layer-shell.workspace = true
+libc.workspace = true
+tracing-subscriber.workspace = true

@@ -1,0 +1,38 @@
+# Maintainer: ragibcs <hasan2305101775@diu.edu.bd>
+pkgname=swar
+pkgver=0.2.0
+pkgrel=1
+pkgdesc="Offline Bangla and English voice typing for Arch Linux and Hyprland (TinyASR)"
+arch=('x86_64')
+url="https://github.com/ragibcs/swar"
+license=('Apache-2.0')
+depends=('gtk4' 'gtk4-layer-shell' 'alsa-lib' 'pipewire-alsa' 'wl-clipboard' 'wtype' 'noto-fonts')
+makedepends=('rust' 'cargo' 'pkgconf')
+optdepends=('hyprland: active window focus verification and keybindings')
+source=()
+sha256sums=()
+
+build() {
+  cd "$startdir/../.."
+  export CARGO_TARGET_DIR="$srcdir/target"
+  cargo build --release --locked --bins
+}
+
+check() {
+  cd "$startdir/../.."
+  export CARGO_TARGET_DIR="$srcdir/target"
+  cargo test --workspace --locked
+}
+
+package() {
+  cd "$startdir/../.."
+  install -Dm755 "$srcdir/target/release/swar" "$pkgdir/usr/bin/swar"
+  install -Dm755 "$srcdir/target/release/swar-ui" "$pkgdir/usr/bin/swar-ui"
+  install -Dm644 "packaging/swar.service" "$pkgdir/usr/lib/systemd/user/swar.service"
+  install -Dm644 "packaging/swar.desktop" "$pkgdir/usr/share/applications/swar.desktop"
+  install -Dm644 "packaging/swar.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/swar.svg"
+  install -Dm644 "packaging/hyprland-bindings.lua" "$pkgdir/usr/share/doc/swar/hyprland-bindings.lua"
+  install -Dm644 "packaging/hyprland-bindings.conf" "$pkgdir/usr/share/doc/swar/hyprland-bindings.conf"
+  install -Dm644 "LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 "THIRD_PARTY_NOTICES.md" "$pkgdir/usr/share/licenses/$pkgname/THIRD_PARTY_NOTICES.md"
+}
