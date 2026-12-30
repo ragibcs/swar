@@ -1,0 +1,24 @@
+[package]
+name = "swar"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "swar"
+path = "src/main.rs"
+
+[dependencies]
+swar-core.workspace = true
+swar-engine.workspace = true
+swar-platform.workspace = true
+clap.workspace = true
+libc.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
